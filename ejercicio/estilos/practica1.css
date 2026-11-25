@@ -1,0 +1,9 @@
+body{
+    margin: 0;
+}
+
+.eslogan{
+    background-color: greenyellow;
+    text-align: center;
+    font-weight: bold;   
+}
