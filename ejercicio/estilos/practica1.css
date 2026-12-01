@@ -1,9 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300..800&display=swap');
+
+/**declaro las variables al ppio*/
+:root {
+    --verde: #68C0B2; /**--el nombre : valor*/
+    --verde-claro: rgb(100, 244, 100);
+    --amarillo: yellow;
+    --negro: black;
+    --blanco: white;
+    --gris-claro: lightgray;
+    --gris-texto: darkgray;
+    --gris-pestana: gray;
+    --rojo: red;
+    --azul: dodgerblue;
+}
+
+
 body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Funnel Sans', sans-serif; /**hace referencia al primer estilo de letra*/
+ 
+}
+
+
+.contenedor_grid {
+    display: grid; /**esto siempre se le pone al padre.Sino se pone grid, los hijos salen uno debajo del otro*/
+    grid-template-columns: 180px 1fr; /**Cuántas columnas hay y cuánto mide cada una */
+    grid-template-areas: /**se dibuja la pag con palabras. cada " " es una fila. Fijarme en los hijos del html*/
+        "cabecera cabecera" /**header, etc*/
+        "sidebar  principal"
+        "ofertas  ofertas"
+        "pie      pie"; /**footer*/
+} /**todo esto al padre. distribuye la pag*/
+
+/**ubicar a cada hijo*/
+header { 
+    grid-area: cabecera; 
+}
+aside{ 
+    grid-area: sidebar;
+}
+.contenedor_main1{
+    grid-area: principal; 
+}
+.contenedor_main2{
+    grid-area: ofertas; 
+}
+footer{
+    grid-area: pie; 
+}
+
+
+header { /**padre de eslogan. Necesito un height fijo.*/
+    height: 130px;
+    display: grid;
+    grid-template-rows: 30% 70%; /**al 1er hijo le da un 30 y al segundo un 70%. ORden del html*/
+}
+
+
+.eslogan{
+    background-image: linear-gradient(to right, var(--verde-claro), var(--amarillo));
+    text-align: center;
+    font-weight: bold; 
+    margin: 0;
+    color: var(--negro);     
+}
+
+
+.contenedor_header {
+    background-color: var(--verde);
+    color: var(--negro);
+    display: flex; /**salen los hijos en fila*/
+    justify-content: space-around; /**mismo espacio al rededor*/
+    align-items: center; /**centrados en vertical*/
+
+}
+
+
+.contenedor_header > img { /**selector directo*/
+    height: 70px;
+    border-radius: 50%;
+}
+
+nav { /**el nav tiene 4 opciones*/
+    display: flex; /**las 4 en fila. Sin el flex, saldrian uno debajo de otro*/
+    column-gap: 50px; /**espacio entre una opción y la siguiente */
+}
+
+nav p {
+    display: flex;
+    align-items: center;
+    column-gap: 3px;
     margin: 0;
 }
 
-.eslogan{
-    background-color: greenyellow;
-    text-align: center;
-    font-weight: bold;   
+/* Al pasar el ratón, subrayado y blanco*/
+nav p:hover {
+    color: var(--blanco);
+    text-decoration: underline;
 }
+
+
+/*Menú lateral de idiomas*/
+.idioma {
+    position: relative;/* referencia para el menú. Se colocará sobre esta caja*/
+    display: flex; /*bandera y palabra en fila*/
+    align-items: center;
+    column-gap: 5px; /*espaio entre la bndera y el text*/
+}
+
+.idioma > img {
+    height: 20px; /*tamaño q afecta solo a bandera de España, x ser hijo directo < */
+}
+
+.idioma a {
+    color: var(--negro);
+    text-decoration: none; /*x defecto vienen subrayados. se quita*/
+}
+
+.menu_idiomas {
+    display: none; /* Oculto mientras no pases el ratón */
+    position: absolute;/*flota por encima: no empuja a nada*/
+    top: 100%;/* a un 100% del alto de .idioma desde arriba. empieza justo debajo de .idioma */
+    right: 0; /* pegado al borde derecho de .idioma */
+    width: 120px;                          
+    background-color: var(--blanco); 
+    border: 1px solid var(--gris-texto); 
+    z-index: 1; /* se dibuja x encima de lo que haya debajo */
+}
+
+.idioma:hover .menu_idiomas {
+    display: block; /* aparece al pasar el ratón */
+}
+
+.opcion_idioma {
+    display: flex; /* bandera y nombre en fila */
+    justify-content: center; /* centrados a lo ancho ("las opciones deberán estar centradas") */
+    align-items: center; /* a la misma altura */
+    column-gap: 5px; /* espacio entre bandera y nombre */
+    padding: 5px; /* espacio interior, para que las opciones no vayan pegadas */
+}
+
+.opcion_idioma:hover {
+    background-color: var(--verde);
+}
+
+.bandera {
+    height: 15px; /*más pekes q la de España*/
+}
+
+
+aside {
+    background-color: var(--gris-claro);
+    color: var(--negro);
+    text-align: center;
+    padding: 10px 0;
+}
+
+aside h3 {
+    margin: 10px 0 5px 0;
+}
+
+aside ul {
+    list-style-type: none; /* quita los puntitos negros*/
+    margin: 0;          
+    padding: 0; /* quita el hueco de la izquierda reservado para las viñetas */
+}
+
+aside li:hover {
+    text-decoration: underline;
+}
+
+.contenedor_main1 {
+    background-color: var(--blanco);
+    color: var(--negro);
+    padding: 10px;
+}
+
+.contenedor_main1_1 {
+    display: flex;/* la promoción y el vídeo van en fila */
+    justify-content: space-between;/* la promoción a la izquierda y el vídeo a la derecha, con el espacio sobrante entre los dos */
+    align-items: center;/* los dos centrados en vertical */
+}
+
+.contenedor_promocion {
+    flex: 1; /*Atajo de flex-grow. Crece xa ocupar todo el espacio q deja el video*/
+    text-align: center;
+}
+
+.contenedor_promocion button {
+    background-color: var(--verde);
+    color: var(--negro);
+    border: 1px solid var(--negro);
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-family: inherit; /* usa la fuente de la página (los botonnes no la heredan, hay q ponerla) */
+    font-size: 15px;
+}
+
+video {
+    width: 55%;
+    height: auto;/*se calcula solo, no se deforma*/
+    border: 5px solid var(--verde);
+    border-radius: 10px;
+}
+
+
+.contenedor_main1_2 {
+    background-color: var(--gris-claro);
+    border-radius: 10px;
+    width: 85%;
+    margin: 20px auto;  /*con margin auto a los lados queda CENTRADO */
+    padding: 10px 20px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    column-gap: 3px;
+    color: var(--gris-pestana);
+    padding: 5px 15px;
+    border-bottom: 2px solid transparent; /*así solo cambia el color*/
+}
+
+.active, .tab:hover {
+    color: var(--negro);
+    font-weight: bold;
+    border-bottom: 2px solid var(--azul);
+}
+
+.formulario {
+    display: grid; /*los 5 elementos en una cuadricula*/
+    grid-template-columns: 2fr 1.5fr 1.5fr 1.5fr auto; /*una por cada hijo (4 campos y el botón). 2fr hace que Destino sea más ancho, porque su texto es el más largo, y auto el botón mide solo lo que necesita.*/
+    column-gap: 10px;
+    align-items: end; /*alineados por abajo*/
+}
+
+.item_formulario {
+    display: flex;
+    flex-direction: column; /*uno encima del otro (en columna) */
+    text-align: center;
+    column-gap: 3px;
+}
+
+.item_formulario input, .item_formulario select { /*los input y el select d cada campo*/
+    border: none;
+    border-radius: 5px;
+    padding: 4px;
+}
+
+.boton_formulario {
+    background-color: var(--verde);
+    color: var(--negro);
+    border: 1px solid var(--negro);
+    border-radius: 15px;
+    padding: 8px 15px;
+    font-family: inherit;
+}
+
