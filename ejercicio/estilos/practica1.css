@@ -18,8 +18,7 @@
 body{
     margin: 0;
     padding: 0;
-    font-family: 'Funnel Sans', sans-serif; /**hace referencia al primer estilo de letra*/
- 
+    font-family: 'Funnel Sans', sans-serif; /**hace referencia al primer estilo de letra*/ 
 }
 
 
@@ -46,9 +45,7 @@ aside{
 .contenedor_main2{
     grid-area: ofertas; 
 }
-footer{
-    grid-area: pie; 
-}
+
 
 
 header { /**padre de eslogan. Necesito un height fijo.*/
@@ -106,7 +103,7 @@ nav p:hover {
     position: relative;/* referencia para el menú. Se colocará sobre esta caja*/
     display: flex; /*bandera y palabra en fila*/
     align-items: center;
-    column-gap: 5px; /*espaio entre la bndera y el text*/
+    column-gap: 5px; 
 }
 
 .idioma > img {
@@ -179,6 +176,7 @@ aside li:hover {
 
 .contenedor_main1_1 {
     display: flex;/* la promoción y el vídeo van en fila */
+    flex-direction: row;
     justify-content: space-between;/* la promoción a la izquierda y el vídeo a la derecha, con el espacio sobrante entre los dos */
     align-items: center;/* los dos centrados en vertical */
 }
@@ -285,7 +283,6 @@ video {
     grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales  3 tarjetas por fila */
     column-gap: 30px;   /* espacio entre tarjetas de la misma fila (izquierda-derecha) */
     row-gap: 30px;/* espacio entre una fila y la siguiente (arriba-abajo) */
-    padding: 20px 20px 20px 30%; /* hueco a la izquierda para la chica */
 }
 
 
@@ -335,5 +332,138 @@ video {
     color: var(--negro);
     font-weight: bold;
     text-align: right;
+}
+
+.precio_antiguo {
+    display: block; 
+    color: var(--gris-texto); 
+    text-decoration: line-through; /* tachado */
+    text-align: right; /* a la derecha */
+    font-size: 13px;                  
+    margin: 0 5px;                   
+}
+
+.precio_nuevo {
+    display: flex; /* precio y flecha en fila */
+    justify-content: flex-end; /* pegados a la derecha */
+    margin-top: auto;                                                
+    padding-top: 10px;                
+}
+
+.precio_nuevo p {
+    background-color: var(--verde);  
+    color: var(--negro);            
+    margin: 0;                        
+    padding: 8px 20px;                
+    border-top-left-radius: 8px;      
+}
+
+.precio_nuevo button {
+    background-color: var(--verde); /* la flecha, también en verde */
+    color: var(--negro);
+    border: none;/* sin el borde por defecto de los botones */
+    border-left: 1px solid var(--negro); /* una línea fina que separa el precio de la flecha */
+}
+
+.contenedor_footer{ /*mirar bien esto*/
+    display: flex;
+    flex-direction: row; /*uno al lado del otro*/
+    justify-content: space-around; /*este y align siempre*/
+    align-items: center; /*se centran a la misma altura los elementos de footer*/
+    
+}
+
+footer{
+    grid-area: pie; 
+    background-image: url("multimedia/fondo_cabecera.png");
+    background-size: cover;/* que la imagen cubra todo el footer */
+    color: var(--negro);  
+}
+
+.contenedor_footer img{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+}
+
+.footer_bottom{
+    text-align: center;
+    margin: 10px;
+}
+
+.enlaces_footer ul { /* listas de enlaces del footer */
+    list-style-type: none;/* sin viñetas */
+    padding: 0;/* sin el hueco de la izquierda */
+}
+
+.enlaces_footer a:hover { /* cada enlace del footer al pasar el ratón */
+    text-decoration: underline; /* se subraya*/
+}
+
+@media (max-width: 1299px) { /* entre 1000 y 1300px */
+    video {
+        display: none;/* el vídeo desaparece sin dejar hueco */
+    }
+
+    .contenedor_main2_1 {
+        grid-template-columns: repeat(2, 1fr); /* 2 tarjetas por fila */
+    }
+
+    .contenedor_main1_2 {
+        display: flex; /* pestañas a la izquierda y formulario a la derecha */
+        align-items: center;/* centrados en vertical */
+        column-gap: 20px; /* espacio entre las pestañas y el formulario */
+    }
+
+    .tabs {
+        flex-direction: column;/* las pestañas, una debajo de otra */
+        margin-bottom: 0; /* ya no hace falta separarlas del formulario por abajo */
+    }
+
+    .formulario {
+        grid-template-columns: 1fr; /* una sola columna, el contenido uno debajo de otro */
+        row-gap: 10px;/* espacio entre un txto y el siguiente */
+    }
+}
+
+@media (max-width: 999px) { /* estas reglas solo se aplican cuando la ventana mide menos de 1000px */
+    aside {
+        display: none; /* el sidebar desaparece */
+    }
+
+    .contenedor_grid {
+        grid-template-columns: 1fr; /* ahora la página tiene uma columna */
+        grid-template-areas: /* el dibujo nuevo, sin el sidebar: una palabra por fila */
+            "cabecera"
+            "principal"
+            "ofertas"
+            "pie";
+    }
+
+    .detalles,
+    .contenido_tarjeta .oferta,
+    .flash,
+    .precio_antiguo {
+        display: none; /* desaparece la información de las tarjetas */
+    }
+}
+
+@media (max-width: 799px) {/* menos de 800px */
+
+    .gestion_reserva,
+    .ayuda,
+    .agencias,
+    .idioma {
+        display: none;
+    }
+
+    .contenedor_main2_1 {
+        grid-template-columns: 1fr; /* 1 tarjeta por fila*/
+        padding: 20px 7%; /* quito el hueco del 30%, así la tarjeta ocupa casi todo el ancho, deja un 7% a cada lado*/
+    }
+
+    .contenedor_main2 {
+        background-image: none;    /* pisa a la de arriba */
+    }
 }
 
