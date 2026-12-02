@@ -246,7 +246,7 @@ video {
     display: flex;
     flex-direction: column; /*uno encima del otro (en columna) */
     text-align: center;
-    column-gap: 3px;
+    row-gap: 3px;
 }
 
 .item_formulario input, .item_formulario select { /*los input y el select d cada campo*/
@@ -262,5 +262,78 @@ video {
     border-radius: 15px;
     padding: 8px 15px;
     font-family: inherit;
+}
+
+
+.contenedor_main2 {
+    background-image: url("multimedia/fondo_main.jpg");
+    background-repeat: no-repeat;
+    background-position: left bottom; /*colocada abajo a la izq. 1º: left, center o right. Luego top, center o bottom*/
+    background-size: cover; /*q cubra todo el bloque*/
+}
+
+.contenedor_main2 h2 {
+    background-color: var(--verde);
+    color: var(--negro);
+    text-align: center;
+    margin: 0;
+    padding: 5px;
+}
+
+.contenedor_main2_1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales  3 tarjetas por fila */
+    column-gap: 30px;   /* espacio entre tarjetas de la misma fila (izquierda-derecha) */
+    row-gap: 30px;/* espacio entre una fila y la siguiente (arriba-abajo) */
+    padding: 20px 20px 20px 30%; /* hueco a la izquierda para la chica */
+}
+
+
+.tarjeta {
+    background-color: var(--blanco);
+    border: 1px solid var(--gris-texto);
+    border-radius: 8px;
+    overflow: hidden; /* recorta lo que se salga de la caja */
+}
+
+.contenido_tarjeta {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.contenido_tarjeta img {
+    width: 100%; /* todo el ancho de la tarjeta */
+    height: 170px;/* todas las fotos con el mismo alto */
+    object-fit: cover;/* llena el hueco sin deformarse, recortando lo que sobra */
+}
+
+.contenido_tarjeta h3 {
+    color: var(--verde);
+    text-align: center;
+    margin: 5px 0;
+}
+
+.contenido_tarjeta p {
+    margin: 0 5px;
+}
+
+
+.detalles {
+    color: var(--gris-texto);
+    font-size: 13px;
+}
+
+.contenido_tarjeta .oferta {
+    color: var(--rojo);
+    font-weight: bold;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.flash {
+    color: var(--negro);
+    font-weight: bold;
+    text-align: right;
 }
 
